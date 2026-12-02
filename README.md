@@ -1,14 +1,14 @@
-## OpenCL Bindings / OOP for Lua.
+[![BuyMeACoffee](https://img.shields.io/badge/BuyMeA-Coffee-tan.svg)](https://buymeacoffee.com/thenumbernine)<br>
 
-[![Donate via Stripe](https://img.shields.io/badge/Donate-Stripe-green.svg)](https://buy.stripe.com/00gbJZ0OdcNs9zi288)<br>
+## OpenCL Bindings / OOP for Lua.
 
 This library is a mess.
 
 The first thing I did with it was port the cl.hpp into Lua.
 
-Next, I added to it some quick initialization code as you can find in the CLCommon project. 
+Next, I added to it some quick initialization code as you can find in the CLCommon project.
 
-Next I made OOP-ish port similar to my lua-gl project.  
+Next I made OOP-ish port similar to my lua-gl project.
 
 The two are different APIs at different levels of abstraction, so I made the latter sit on top of the former.
 
@@ -30,7 +30,7 @@ Here's an example of the code:
 
 local range = require 'ext.range'
 
-local env = require 'cl.obj.env'{size=64} 
+local env = require 'cl.obj.env'{size=64}
 local a = env:buffer{name='a', type='real', data=range(env.base.volume)}
 local b = env:buffer{name='b', type='real', data=range(env.base.volume)}
 local c = env:buffer{name='c', type='real'}
