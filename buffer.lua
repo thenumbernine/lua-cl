@@ -24,12 +24,12 @@ function Buffer:init(args)
 	assert(args)
 	local flags = args.flags or 0
 	self.readwrite = args.readwrite
-	if args.readwrite == 'read' then flags = bit.bor(flags, cl.CL_MEM_READ_ONLY) end
-	if args.readwrite == 'write' then flags = bit.bor(flags, cl.CL_MEM_WRITE_ONLY) end
-	if args.readwrite == 'rw' then flags = bit.bor(flags, cl.CL_MEM_READ_WRITE) end
-	if args.hostptr then flags = bit.bor(flags, cl.CL_MEM_USE_HOST_PTR) end
-	if args.alloc then flags = bit.bor(flags, cl.CL_MEM_ALLOC_HOST_PTR) end
-	if args.copy then flags = bit.bor(flags, cl.CL_MEM_COPY_HOST_PTR) end
+	if args.readwrite == 'read' then flags = flags | cl.CL_MEM_READ_ONLY end
+	if args.readwrite == 'write' then flags = flags | cl.CL_MEM_WRITE_ONLY end
+	if args.readwrite == 'rw' then flags = flags | cl.CL_MEM_READ_WRITE end
+	if args.hostptr then flags = flags | cl.CL_MEM_USE_HOST_PTR end
+	if args.alloc then flags = flags | cl.CL_MEM_ALLOC_HOST_PTR end
+	if args.copy then flags = flags | cl.CL_MEM_COPY_HOST_PTR end
 	self.size = assert.index(args, 'size')	-- in bytes
 	self.id = classertparam('clCreateBuffer',
 		assert.index(args, 'context').id,
@@ -54,9 +54,9 @@ function Buffer:createSubBuffer(args)
 	local flags = args.flags
 	if flags == nil then
 		flags = 0
-		if self.readwrite == 'read' then flags = bit.bor(flags, cl.CL_MEM_READ_ONLY) end
-		if self.readwrite == 'write' then flags = bit.bor(flags, cl.CL_MEM_WRITE_ONLY) end
-		if self.readwrite == 'rw' then flags = bit.bor(flags, cl.CL_MEM_READ_WRITE) end
+		if self.readwrite == 'read' then flags = flags | cl.CL_MEM_READ_ONLY end
+		if self.readwrite == 'write' then flags = flags | cl.CL_MEM_WRITE_ONLY end
+		if self.readwrite == 'rw' then flags = flags | cl.CL_MEM_READ_WRITE end
 	end
 
 	region[0].origin = args.origin or 0

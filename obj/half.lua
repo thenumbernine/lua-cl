@@ -56,9 +56,9 @@ local function tohalf(x)	-- converts to 'half' type defined in cl/obj/env.lua
 	local h = ffi.new'half'
 	h.sign = 0
 	if b32.exp == 0xff then		-- nan / inf
-		h.mant = bit.rshift(b32.mant, 13)
+		h.mant = b32.mant >> 13
 		if b32.mant ~= 0 then
-			h.mant = bit.bor(h.mant, 0x200)
+			h.mant = h.mant | 0x200
 		end
 		h.exp = 0x1f		-- nan / inf
 	else
@@ -72,18 +72,18 @@ local function tohalf(x)	-- converts to 'half' type defined in cl/obj/env.lua
 		else
 			if exp <= 0 then		-- exp in [-10,0]
 				local negexp = 13 - exp	-- negexp in [13,23]
-				local c = bit.bor(b32.mant, 0x800000)
-				h.i = bit.rshift(c, negexp+1)
-				if bit.band(c, bit.lshift(1, negexp)) ~= 0
-				and bit.band(c, (bit.lshift(3, negexp) - 1)) ~= 0
+				local c = b32.mant | 0x800000
+				h.i = c >> (negexp + 1)
+				if c & (1 << negexp) ~= 0
+				and c & ((3 << negexp) - 1) ~= 0
 				then
 					h.i = h.i + 1
 				end
 			else
-				h.mant = bit.rshift(b32.mant, 13)
+				h.mant = b32.mant >> 13
 				h.exp = exp
-				if bit.band(b32.mant, 0x1000) ~= 0
-				and bit.band(b32.mant, 0x2fff) ~= 0
+				if b32.mant & 0x1000 ~= 0
+				and b32.mant & 0x2fff ~= 0
 				then
 					h.i = h.i + 1	-- add through mant & exp
 				end
@@ -95,22 +95,22 @@ local function tohalf(x)	-- converts to 'half' type defined in cl/obj/env.lua
 end
 
 local function fromhalf(x)
-	local exp = bit.rshift(bit.band(x.i, 0x7c00), 10)
-	local mant = bit.lshift(bit.band(x.i, 0x3ff), 13)
+	local exp = (x.i & 0x7c00) >> 10
+	local mant = (x.i & 0x3ff) << 13
 
 	if exp == 0x1f then
 		exp = 0xff
 		if mant ~= 0 then
-			mant = bit.bor(mant, 0x400000)
+			mant = mant | 0x400000
 		end
 	elseif exp == 0 then
 		if mant ~= 0 then
 			exp = exp + 1
-			while bit.band(mant, 0x7f800000) == 0 do
-				mant = bit.lshift(mant, 1)
+			while mant & 0x7f800000 == 0 do
+				mant = mant << 1
 				exp = exp - 1
 			end
-			mant = bit.band(mant, 0x7fffff)
+			mant = mant & 0x7fffff
 			exp = exp + 0x70
 		end
 	else

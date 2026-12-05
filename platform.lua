@@ -59,11 +59,11 @@ function Platform:getDevices(args)
 	local Device = require 'cl.device'
 	local deviceType = args and args.deviceType
 	if args then
-		if args.default then deviceType = bit.bor(deviceType or 0, cl.CL_DEVICE_TYPE_DEFAULT) end
-		if args.cpu then deviceType = bit.bor(deviceType or 0, cl.CL_DEVICE_TYPE_CPU) end
-		if args.gpu then deviceType = bit.bor(deviceType or 0, cl.CL_DEVICE_TYPE_GPU) end
-		if args.accelerator then deviceType = bit.bor(deviceType or 0, cl.CL_DEVICE_TYPE_ACCELERATOR) end
-		if args.all then deviceType = bit.bor(deviceType or 0, cl.CL_DEVICE_TYPE_ALL) end
+		if args.default then deviceType = (deviceType or 0) | cl.CL_DEVICE_TYPE_DEFAULT end
+		if args.cpu then deviceType = (deviceType or 0) | cl.CL_DEVICE_TYPE_CPU end
+		if args.gpu then deviceType = (deviceType or 0) | cl.CL_DEVICE_TYPE_GPU end
+		if args.accelerator then deviceType = (deviceType or 0) | cl.CL_DEVICE_TYPE_ACCELERATOR end
+		if args.all then deviceType = (deviceType or 0) | cl.CL_DEVICE_TYPE_ALL end
 	end
 	deviceType = deviceType or cl.CL_DEVICE_TYPE_ALL
 	local n = cl_uint_1()

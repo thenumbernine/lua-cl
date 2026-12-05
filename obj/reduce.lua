@@ -83,8 +83,8 @@ local function rup2(x)
 	local y = 1
 	x = x - 1
 	while x > 0 do
-		x = bit.rshift(x, 1)
-		y = bit.lshift(y, 1)
+		x = x >> 1
+		y = y << 1
 	end
 	return y
 end

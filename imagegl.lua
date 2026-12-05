@@ -44,9 +44,9 @@ args
 function ImageGL:init(args)
 	local tex = assert.index(args, 'tex')
 	local flags = args.flags or 0
-	if args.read then flags = bit.bor(flags, cl.CL_MEM_READ_ONLY) end
-	if args.write then flags = bit.bor(flags, cl.CL_MEM_WRITE_ONLY) end
-	if args.rw then flags = bit.bor(flags, cl.CL_MEM_READ_WRITE) end
+	if args.read then flags = flags | cl.CL_MEM_READ_ONLY end
+	if args.write then flags = flags | cl.CL_MEM_WRITE_ONLY end
+	if args.rw then flags = flags | cl.CL_MEM_READ_WRITE end
 	self.id = classertparam('clCreateFromGLTexture',
 		assert.index(args, 'context').id,
 		flags,

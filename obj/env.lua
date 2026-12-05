@@ -162,7 +162,7 @@ function CLEnv.getDeviceTypeFromCmdLine(...)
 	end
 	for k,v in pairs(deviceTypeValueForName) do
 		if cmdline[k] then
-			deviceType = bit.bor(deviceType or 0, v)
+			deviceType = (deviceType or 0) | v
 		end
 	end
 	return deviceType or cl.CL_DEVICE_TYPE_ALL

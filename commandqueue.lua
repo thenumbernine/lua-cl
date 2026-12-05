@@ -99,19 +99,19 @@ function CommandQueue:enqueueFillBuffer(args)
 	-- so how come on my AMD OpenCL version 3423.0 when this happens the whole program aborts?
 	if not pattern then
 		pattern = defaultPattern
-		if bit.band(size, 0x7f) == 0 then
+		if size & 0x7f == 0 then
 			patternSize = 128
-		elseif bit.band(size, 0x3f) == 0 then
+		elseif size & 0x3f == 0 then
 			patternSize = 64
-		elseif bit.band(size, 0x1f) == 0 then
+		elseif size & 0x1f == 0 then
 			patternSize = 32
-		elseif bit.band(size, 0xf) == 0 then
+		elseif size & 0xf == 0 then
 			patternSize = 16
-		elseif bit.band(size, 0x7) == 0 then
+		elseif size & 0x7 == 0 then
 			patternSize = 8
-		elseif bit.band(size, 0x3) == 0 then
+		elseif size & 0x3 == 0 then
 			patternSize = 4
-		elseif bit.band(size, 0x1) == 0 then
+		elseif size & 0x1 == 0 then
 			patternSize = 2
 		else
 			patternSize = 1
